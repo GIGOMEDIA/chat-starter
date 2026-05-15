@@ -20,7 +20,8 @@
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.gigomedia.reactnativechatstarter"
     },
     "web": {
       "favicon": "./assets/favicon.png",
@@ -28,7 +29,19 @@
     },
     "plugins": [
       "expo-router",
-      "expo-splash-screen"
+      "expo-splash-screen",
+      [
+        "expo-av",
+        {
+          "microphonePermission": "Allow ChatApp to access your microphone for audio messages."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow ChatApp to access your photos for image and video messages."
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true

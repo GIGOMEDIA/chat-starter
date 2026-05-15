@@ -50,7 +50,7 @@ export default function ChatsList() {
               onPress={() => router.push(`/chats/${item.id}`)}
             >
               <View style={styles.avatar}>
-                <Text style={styles.avatarText}>{name[0].toUpperCase()}</Text>
+                <Text style={styles.avatarText}>{(name?.[0] || '?').toUpperCase()}</Text>
               </View>
               <View style={styles.rowContent}>
                 <Text style={styles.title}>{name}</Text>

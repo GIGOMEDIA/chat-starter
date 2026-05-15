@@ -22,6 +22,8 @@ export function useMessages(conversationId: string) {
 
     const uid = auth.currentUser?.uid;
 
+    if (!db || !db.type) return;
+
     // Listen to messages
     const q = query(
       collection(db, 'conversations', conversationId, 'messages'),

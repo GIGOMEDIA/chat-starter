@@ -17,20 +17,32 @@ const firebaseConfig = {
   appId: process.env.EXPO_PUBLIC_FIREBASE_APP_ID,
 };
 
-const app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApp();
+const app = (() => {
+  if (getApps().length > 0) return getApp();
+  if (!firebaseConfig.apiKey) {
+    console.warn('Firebase configuration is missing. Environment variables must be set.');
+    return null;
+  }
+  try {
+    return initializeApp(firebaseConfig);
+  } catch (e) {
+    console.error('Firebase initialization failed:', e);
+    return null;
+  }
+})();
 
-export const auth = getAuth(app);
+export const auth = app ? getAuth(app) : ({} as any);
 
 let dbInstance;
-try {
-  dbInstance = initializeFirestore(app, {
-    localCache: persistentLocalCache({
-      tabManager: persistentMultipleTabManager(),
-    }),
-  });
-} catch (e) {
-  dbInstance = getFirestore(app);
+if (app) {
+  try {
+    dbInstance = initializeFirestore(app, {
+      localCache: persistentLocalCache({}),
+    });
+  } catch (e) {
+    dbInstance = getFirestore(app);
+  }
 }
 
-export const db = dbInstance;
-export const storage = getStorage(app);
+export const db = dbInstance || ({} as any);
+export const storage = app ? getStorage(app) : ({} as any);

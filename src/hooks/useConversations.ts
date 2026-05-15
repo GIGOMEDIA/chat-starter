@@ -14,6 +14,11 @@ export function useConversations() {
       return;
     }
 
+    if (!uid || !db || !db.type) {
+      setError('Not authenticated or Database not ready');
+      return;
+    }
+
     const q = query(
       collection(db, 'conversations'),
       where('participants', 'array-contains', uid),

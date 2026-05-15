@@ -163,7 +163,7 @@ export default function NewChat() {
         renderItem={({ item }) => (
           <TouchableOpacity style={styles.row} onPress={() => startChat(item)}>
             <View style={styles.avatar}>
-              <Text style={styles.avatarText}>{item.displayName[0].toUpperCase()}</Text>
+              <Text style={styles.avatarText}>{(item.displayName?.[0] || '?').toUpperCase()}</Text>
             </View>
             <View>
               <Text style={styles.name}>{item.displayName}</Text>
